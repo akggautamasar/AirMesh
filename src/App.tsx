@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { AirWavePage } from './pages/AirWavePage';
 import { Hub } from './pages/Hub';
 import { LandingPage } from './pages/LandingPage';
 import { SendPage } from './pages/SendPage';
@@ -14,7 +15,7 @@ import { AirVaultApp } from './pages/AirVaultApp';
 import { getShareParamsFromLocation } from './utils/share';
 
 type Channel = 'hub' | 'sound' | 'qr' | 'airvault';
-type SoundView = 'landing' | 'send' | 'receive' | 'history';
+type SoundView = 'landing' | 'send' | 'receive' | 'history' | 'airwave';
 
 // If the app was opened via a share link (?share=...&m=qr|sound|vault), jump
 // straight to that module's receive screen instead of the hub. Falls back to
@@ -72,12 +73,15 @@ export default function App() {
       <div className="relative z-10 flex flex-col flex-1">
         {soundView === 'landing' && (
           <LandingPage
+            onOpenAirWave={() => setSoundView('airwave')}
             onStartSend={() => setSoundView('send')}
             onStartReceive={() => setSoundView('receive')}
             onViewHistory={() => setSoundView('history')}
             onExitHub={() => setChannel('hub')}
           />
         )}
+
+        {soundView === 'airwave' && <AirWavePage onBack={() => setSoundView('landing')} />}
 
         {soundView === 'send' && (
           <SendPage onBack={() => setSoundView('landing')} />
