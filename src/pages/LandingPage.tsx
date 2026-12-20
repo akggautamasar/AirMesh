@@ -3,13 +3,14 @@ import { motion } from 'motion/react';
 import { Radio, Mic, Volume2, Zap, WifiOff, History, Lock } from 'lucide-react';
 
 interface LandingPageProps {
+  onOpenAirWave?: () => void;
   onStartSend: () => void;
   onStartReceive: () => void;
   onViewHistory: () => void;
   onExitHub?: () => void;
 }
 
-export function LandingPage({ onStartSend, onStartReceive, onViewHistory, onExitHub }: LandingPageProps) {
+export function LandingPage({ onStartSend, onStartReceive, onViewHistory, onExitHub, onOpenAirWave }: LandingPageProps) {
   return (
     <div className="flex flex-col flex-1 selection:bg-blue-500/30 w-full max-w-[100vw]">
       
@@ -108,6 +109,8 @@ export function LandingPage({ onStartSend, onStartReceive, onViewHistory, onExit
             </div>
           </motion.div>
         </div>
+
+        {onOpenAirWave && <button onClick={onOpenAirWave} className="w-full text-left rounded-3xl border border-cyan-500/30 bg-cyan-500/10 p-5 hover:bg-cyan-500/20 transition-colors"><div className="flex items-center gap-2 text-cyan-300 font-bold"><Radio size={20}/> AirWave Lab · Long-range experiment</div><p className="mt-2 text-sm text-slate-400">Chirp modem, three speed profiles, encrypted packets and manual relays. Open on both devices.</p></button>}
 
         {/* History Section for Mobile */}
         <div className="mt-8 pt-8 border-t border-white/5 w-full">
